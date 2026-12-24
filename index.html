@@ -103,7 +103,7 @@ footer{display:flex;flex-direction:column;align-items:center;gap:12px;margin-top
 <script>
 (function(){
 'use strict';
-var API='https://ntfy.sh/', DASH='https://claude.ai/artifact/FwSDx9BNiSLgwPXoNuwNhj';
+var API='https://ntfy.adminforge.de/', DASH='https://claude.ai/artifact/FwSDx9BNiSLgwPXoNuwNhj';
 var $=function(s){return document.querySelector(s)};
 var LS={get:function(k,d){try{var v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},set:function(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 var hk=(location.hash.match(/k=([a-z0-9]{6,32})/)||[])[1];
