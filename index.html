@@ -197,7 +197,7 @@ function sheet(){
  var steps=r.steps||[],tot=steps.length||1,done=steps.filter(function(s){return s.state==='ok'||s.state==='skip'||s.state==='err'}).length,ok=steps.filter(function(s){return s.state==='ok'}).length;
  var pct=Math.round(done/tot*100),C=2*Math.PI*52,fin=r.status==='done'||r.status==='error'||r.status==='cancelled';
  var title=r.status==='sent'?'Sent to your PC':r.status==='new'?'Picked up':r.status==='posting'?'Uploading '+Math.min(done+1,tot)+' of '+tot:r.status==='done'?(ok?ok+' of '+tot+' live':'Nothing went live'):r.status==='error'?'Something went wrong':'Stopped';
- var sub=r.status==='sent'?'Your PC checks every 15 minutes and starts within 30. No yes needed.':fin?(r.err?esc(r.err):'All done. Links below.'):'Posting now. You can close this, it keeps going.';
+ var sub=r.status==='sent'?'Your PC checks every 15 minutes and starts within 30. No yes needed.':fin?(r.err?esc(r.err):ok?'All done. Links below.':'Nothing was posted. See why below.'):'Posting now. You can close this, it keeps going.';
  var h='<div class="ring'+(r.status==='sent'?' spin':'')+'"><svg viewBox="0 0 120 120"><circle class="bg" cx="60" cy="60" r="52"/><circle class="fg" cx="60" cy="60" r="52" stroke-dasharray="'+C+'" stroke-dashoffset="'+(r.status==='sent'?C*.75:C*(1-pct/100))+'"/></svg><div class="pc">'+(r.status==='sent'?'…':pct+'%')+'</div></div>';
  h+='<h3>'+esc(title)+'</h3><p>'+sub+'</p><div class="steps">';
  steps.forEach(function(s){var tg=s.state==='ok'?'<span class="tag ok">Live</span>':s.state==='err'?'<span class="tag err">Failed</span>':s.state==='skip'?'<span class="tag">Skipped</span>':r.status==='posting'?'<span class="tag run">Waiting</span>':'<span class="tag">Queued</span>';
