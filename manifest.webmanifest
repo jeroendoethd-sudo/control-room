@@ -1,0 +1,14 @@
+{
+  "name": "Control room",
+  "short_name": "Control room",
+  "description": "Upload to all your channels with one press.",
+  "display": "standalone",
+  "scope": "./",
+  "background_color": "#0a1a1f",
+  "theme_color": "#0a1a1f",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
